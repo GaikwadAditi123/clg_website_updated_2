@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #002147; /* dark blue */
+    padding: 15px 50px;
+}
+
+.logo h1 {
+    color: white;
+    font-family: Arial;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffcc00; /* yellow hover */
+}  
+  
+.slider {
+    width: 100%;
+    height: 500px;
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 500px;
+    position: absolute;
+    display: none;
+}
+
+footer {
+    background-color: #002147;
+    color: white;
+    padding: 30px 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    width: 30%;
+}
+
+.footer-section h3 {
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin: 5px 0;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    color: #ffcc00;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+.about {
+    padding: 40px;
+    text-align: center;
+}
+
+.about h1 {
+    color: #002147;
+    margin-bottom: 20px;
+}
+
+
+.about p {
+    max-width: 700px;
+    margin: 10px auto;
+    line-height: 1.6;
+}
+/* Center whole form */
+form {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* Style table (form box) */
+table {
+    background-color: #f5f5f5;
+    padding: 30px;
+    border-radius: 10px;
+    width: 500px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #002147;
+}
+
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+
+input[type="submit"] {
+    background-color: #002147;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #ffcc00;
+    color: black;
+}
