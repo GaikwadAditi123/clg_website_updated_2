@@ -3,6 +3,7 @@
 <head>
     <title>College Website</title>
      <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
 
@@ -13,7 +14,7 @@
 
     <nav>
         <ul>
-            <li><a href="#">Home</a></li>
+            <li><a href="home.php">Home</a></li>
             <li><a href="aboutus.html">about us</a></li>
             <li><a href="enquiry.html">Enquiry</a></li>
             <li><a href="contact.html">Contact us</a></li>
@@ -21,12 +22,15 @@
     </nav>
 </header>
     
-    <div class="slider">
-         <img src="clg1.jpg" class="slide">
-         <img src="clg2.jpg" class="slide">
-         <img src="clg3.jpg" class="slide">
-    </div>
-    
+    <?php
+$images = glob("banners/*");
+?>
+
+<div class="slider">
+    <?php foreach($images as $img){ ?>
+        <img src="<?php echo $img; ?>" class="slide">
+    <?php } ?>
+</div>
     <footer>
     <div class="footer-container">
 
@@ -38,7 +42,7 @@
         <div class="footer-section">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="home.html">Home</a></li>
+                <li><a href="home.php">Home</a></li>
                 <li><a href="aboutus.html">about us</a></li>
                 <li><a href="enquiry.html">enquiry</a></li>
                 <li><a href="contact.html">contact us</a></li>
