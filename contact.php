@@ -3,7 +3,8 @@
 $conn = mysqli_connect("localhost", "root", "", "college_db");
 
 if(!$conn){
-    die("Connection Failed");
+    header("Location: contact.html?error=1");
+    exit();
 }
 
 $name = $_POST['name'];
@@ -15,9 +16,11 @@ $sql = "INSERT INTO conta (name, email, mobile, message)
         VALUES ('$name', '$email', '$mobile', '$message')";
 
 if(mysqli_query($conn, $sql)){
-    echo "Data Saved Successfully!";
+    header("Location: contact.html?success=1");
 } else {
-    echo "Error!";
+    header("Location: contact.html?error=1");
 }
+
+exit();
 
 ?>

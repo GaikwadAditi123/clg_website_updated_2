@@ -15,7 +15,7 @@
     <nav>
         <ul>
             <li><a href="home.php">Home</a></li>
-            <li><a href="aboutus.html">about us</a></li>
+            <li><a href="aboutus.php">about us</a></li>
             <li><a href="enquiry.html">Enquiry</a></li>
             <li><a href="contact.html">Contact us</a></li>
         </ul>
@@ -43,7 +43,7 @@ $images = glob("banners/*");
             <h3>Quick Links</h3>
             <ul>
                 <li><a href="home.php">Home</a></li>
-                <li><a href="aboutus.html">about us</a></li>
+                <li><a href="aboutus.php">about us</a></li>
                 <li><a href="enquiry.html">enquiry</a></li>
                 <li><a href="contact.html">contact us</a></li>
             </ul>

@@ -11,9 +11,11 @@ $sql = "INSERT INTO enquiry (name, email, course, message)
         VALUES ('$name', '$email', '$course', '$message')";
 
 if(mysqli_query($conn, $sql)){
-    echo "Enquiry Submitted Successfully!";
+    header("Location: enquiry.html?success=1");
 } else {
-    echo "Error!";
+    header("Location: enquiry.html?error=1");
 }
+
+exit();
 
 ?>

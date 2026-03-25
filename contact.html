@@ -2,7 +2,14 @@
 <html>
 <head>
     <title>College Website</title>
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,65 +21,66 @@
     <nav>
         <ul>
             <li><a href="home.php">Home</a></li>
-            <li><a href="aboutus.html">about us</a></li>
+            <li><a href="aboutus.php">about us</a></li>
             <li><a href="enquiry.html">Enquiry</a></li>
             <li><a href="contact.html">Contact us</a></li>
         </ul>
     </nav>
 </header>
-    
-    
-    <form action="phpcode.php" method="post">
+
+<h2 style="text-align:center;">Contact Form</h2>
+
+<form action="contact.php" method="post" onsubmit="return validateForm()">
         
-              <table align="center" height=150 width=500>
-        
-       
-       <th>
-                  <h2>Contact Form</h2>
-                  </th>
-            
-        <tr>
-        <td>
-           Enter Name :
-            </td><td>
-           <input type="text" placeholder="Enter Name" name="name">
-            </td>
-        </tr>
-        <tr>
-        <td>
-            Email Address :
-            </td>
-            <td>
-            <input type="text" name="Email" placeholder="Enter Email Address">
-            </td>
-        </tr>
-        <tr>
-        <td>
-            Mobile Number:
-            </td>
-            <td>
-            <input type="text" name="Mobile" placeholder="Enter Mobile Number">
-            </td>
-        </tr>
-        <tr>
-        <td>Enter  Message:</td>
-            <td>
-            <textarea rows="5" placeholder="Enter Your Message" name="Message"></textarea>
-            </td>
-        </tr>  
-                  <tr>
-                  <td></td>
-                      <td>
-                      <input type="submit" value="Send Message" name="button">
-                      </td>
-                  </tr>
-        </table>
-         
-              </form>
-    
-    
-    
-    <footer>
+<table align="center" height="150" width="500">
+
+<th>
+    <h2>Contact Form</h2>
+</th>
+
+<tr>
+<td>Enter Name :</td>
+<td>
+    <input type="text" id="name" name="name" placeholder="Enter Name">
+    <div class="error" id="nameError"></div>
+</td>
+</tr>
+
+<tr>
+<td>Email Address :</td>
+<td>
+    <input type="text" id="email" name="Email" placeholder="Enter Email Address">
+    <div class="error" id="emailError"></div>
+</td>
+</tr>
+
+<tr>
+<td>Mobile Number:</td>
+<td>
+    <input type="text" id="mobile" name="Mobile" placeholder="Enter Mobile Number">
+    <div class="error" id="mobileError"></div>
+</td>
+</tr>
+
+<tr>
+<td>Enter Message:</td>
+<td>
+    <textarea id="message" name="Message" placeholder="Enter Your Message"></textarea>
+    <div class="error" id="messageError"></div>
+</td>
+</tr>
+
+<tr>
+<td></td>
+<td>
+    <input type="submit" value="Send Message" name="button">
+</td>
+</tr>
+
+</table>
+</form>
+
+<footer>
     <div class="footer-container">
 
         <div class="footer-section">
@@ -84,7 +92,7 @@
             <h3>Quick Links</h3>
             <ul>
                 <li><a href="home.php">Home</a></li>
-                <li><a href="aboutus.html">about us</a></li>
+                <li><a href="aboutus.php">about us</a></li>
                 <li><a href="enquiry.html">enquiry</a></li>
                 <li><a href="contact.html">contact us</a></li>
             </ul>
@@ -97,9 +105,75 @@
         </div>
 
     </div>
-
-   
 </footer>
-    
-    </body>
+
+<!-- SUCCESS ALERT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("success") === "1") {
+        alert("Message Sent Successfully!");
+    }
+
+    if (params.get("error") === "1") {
+        alert("Error sending message!");
+    }
+
+});
+</script>
+
+<!-- VALIDATION -->
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let valid = true;
+
+    // clear errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("mobileError").innerHTML = "";
+    document.getElementById("messageError").innerHTML = "";
+
+    // name
+    let namePattern = /^[A-Za-z ]+$/;
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    } else if (!name.match(namePattern)) {
+        document.getElementById("nameError").innerHTML = "Only letters allowed";
+        valid = false;
+    }
+
+    // email
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    // mobile
+    let mobilePattern = /^[0-9]{10}$/;
+    if (!mobile.match(mobilePattern)) {
+        document.getElementById("mobileError").innerHTML = "Enter valid 10-digit mobile number";
+        valid = false;
+    }
+
+    // message
+    if (message === "") {
+        document.getElementById("messageError").innerHTML = "Message cannot be empty";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
 </html>

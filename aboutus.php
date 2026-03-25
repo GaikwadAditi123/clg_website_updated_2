@@ -1,8 +1,32 @@
+<?php
+$conn = mysqli_connect("localhost", "root", "", "college_db");
+
+$result = mysqli_query($conn, "SELECT * FROM about WHERE id=1");
+$row = mysqli_fetch_assoc($result);
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>College Website</title>
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* STICKY FOOTER FIX */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,23 +38,24 @@
     <nav>
         <ul>
             <li><a href="home.php">Home</a></li>
-            <li><a href="aboutus.html">about us</a></li>
+            <li><a href="aboutus.php">about us</a></li>
             <li><a href="enquiry.html">Enquiry</a></li>
             <li><a href="contact.html">Contact us</a></li>
         </ul>
     </nav>
 </header>
-    
+
+<div class="main-content">
     <section class="about">
-    <h1>About Us</h1>
+        <h1>About Us</h1>
 
-     <p>Shreeyash Technical Campus established under shreeyash pratishthan is situated in the midst of nature, surrounded by the hills, is Marathwada’s one of the most promising educational campus. It is spread over a land of 26.78 acres & it comprises of an Engineering College & MBA, a Polytechnic college,a D. Pharmacy & B. Pharmacy college. The campus was established in 2008 as a dream project of its chairman, Er. Basawaraj Mangrule, himself an engineer from Government College of Engineering, Aurangabad. Shreeyash Technical Campus has undertaken the responsibility of providing quality education to the students of Marathwada. Going beyond its motto of “Transforming Students into Professionals”, Shreeyash Technical Campus in a short span of time has played a significant role in bridging the gap between the demand and supply of the industrial zone of Aurangabad.
+        <p>
+            <?php echo $row['content']; ?>
+        </p>
+    </section>
+</div>
 
- </p>
-    
-</section>
-    
-    <footer>
+<footer>
     <div class="footer-container">
 
         <div class="footer-section">
@@ -42,7 +67,7 @@
             <h3>Quick Links</h3>
             <ul>
                 <li><a href="home.php">Home</a></li>
-                <li><a href="aboutus.html">about us</a></li>
+                <li><a href="aboutus.php">about us</a></li>
                 <li><a href="enquiry.html">enquiry</a></li>
                 <li><a href="contact.html">contact us</a></li>
             </ul>
@@ -55,9 +80,7 @@
         </div>
 
     </div>
-
-   
 </footer>
-    
-    </body>
+
+</body>
 </html>
